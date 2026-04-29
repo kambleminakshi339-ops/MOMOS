@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manchao Momos</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: black;
+    color: white;
+}
+
+/* HEADER */
+header {
+    position: sticky;
+    top: 0;
+    background: linear-gradient(90deg, #b30000, black);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+}
+
+/* LOGO */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.momo {
+    width: 45px;
+    height: 45px;
+    background: #ffcc99;
+    border-radius: 50%;
+    position: relative;
+    animation: bounce 1s infinite alternate;
+}
+
+.momo::before {
+    content: "👀";
+    position: absolute;
+    top: 8px;
+    left: 8px;
+}
+
+.momo::after {
+    content: "😛";
+    position: absolute;
+    bottom: -10px;
+    left: 5px;
+}
+
+@keyframes bounce {
+    from { transform: translateY(0); }
+    to { transform: translateY(-8px); }
+}
+
+/* NAV */
+nav a {
+    color: red;
+    margin: 10px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* SECTION */
+section {
+    padding: 40px;
+    text-align: center;
+}
+
+/* MENU */
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.item {
+    background: #1a1a1a;
+    padding: 20px;
+    border-radius: 10px;
+    width: 230px;
+    box-shadow: 0 0 10px red;
+}
+
+.item h3 {
+    color: red;
+}
+
+/* FORM */
+form {
+    background: #111;
+    padding: 20px;
+    border-radius: 10px;
+    display: inline-block;
+}
+
+input, select {
+    width: 90%;
+    padding: 10px;
+    margin: 10px;
+    border-radius: 5px;
+    border: none;
+}
+
+/* BUTTON */
+button {
+    background: red;
+    color: white;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* FOOTER */
+footer {
+    background: #b30000;
+    padding: 15px;
+    text-align: center;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        <div class="momo"></div>
+        <h2>Manchao Momos</h2>
+    </div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="#order">Order</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section id="home">
+    <h1>🔥 Spicy & Fresh Momos 🔥</h1>
+    <p>Fresh + Frozen Momos Available Anytime</p>
+</section>
+
+<section id="menu">
+    <h2>Our Menu</h2>
+
+    <div class="menu">
+        <div class="item">
+            <h3>Veg Momos</h3>
+            <p>₹120</p>
+        </div>
+
+        <div class="item">
+            <h3>Chicken Momos</h3>
+            <p>₹150</p>
+        </div>
+
+        <div class="item">
+            <h3>Frozen Momos</h3>
+            <p>₹180</p>
+        </div>
+    </div>
+</section>
+
+<section id="order">
+    <h2>Place Your Order</h2>
+
+    <form onsubmit="sendOrder(event)">
+        <input type="text" id="name" placeholder="Your Name" required><br>
+
+        <select id="item">
+            <option>Veg Momos</option>
+            <option>Chicken Momos</option>
+            <option>Frozen Momos</option>
+        </select><br>
+
+        <input type="number" id="qty" placeholder="Quantity" required><br>
+        <input type="text" id="address" placeholder="Your Address" required><br>
+
+        <button type="submit">Order Now</button>
+    </form>
+</section>
+
+<section id="contact">
+    <h2>Contact</h2>
+    <p>📍 Jamnagar, Gujarat</p>
+    <p>📞 9999999999</p>
+</section>
+
+<footer>
+    <p>© 2026 Manchao Momos</p>
+</footer>
+
+<script>
+function sendOrder(e) {
+    e.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let item = document.getElementById("item").value;
+    let qty = document.getElementById("qty").value;
+    let address = document.getElementById("address").value;
+
+    let msg = `Hello, I want to order:%0AName: ${name}%0AItem: ${item}%0AQuantity: ${qty}%0AAddress: ${address}`;
+
+    window.open(`https://wa.me/919999999999?text=${msg}`, "_blank");
+}
+</script>
+
+</body>
+</html>
